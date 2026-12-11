@@ -1,2 +1,4 @@
-# ciphra-software.github.io
-Official GitHub Pages download mirror for Ciphra VPN (Windows &amp; Android)
+# Ciphra VPN — Official GitHub Pages Mirror
+
+Live mirror: <https://ciphra-software.github.io/>
+Official website: <https://www.ciphravpn.com/>
