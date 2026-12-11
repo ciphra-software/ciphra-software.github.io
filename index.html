@@ -11,6 +11,8 @@
     <meta property="og:description" content="Privacy-focused VPN for Windows and Android operated by CIPHRA SOFTWARE (Vancouver, Canada). 7-day free trial (3 GB on free servers), no email, no browsing logs.">
     <meta property="og:url" content="https://ciphra-software.github.io/">
     <meta property="og:image" content="https://www.ciphravpn.com/assets/og-image.png">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
 
     <script type="application/ld+json">
     {
@@ -84,10 +86,10 @@
             gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
         }
         .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; color: var(--text); }
-        .brand-badge {
-            width: 36px; height: 36px; border-radius: 8px; background: var(--primary);
-            display: grid; place-items: center; font-weight: 800; color: #fff;
-        }
+        .brand-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: contain; display: block; }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .footer-brand { display: inline-flex; align-items: center; gap: 8px; }
+        .footer-brand img { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; }
         .lang-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
         .lang-btn {
             background: var(--surface); color: var(--muted); border: 1px solid var(--border);
@@ -142,7 +144,7 @@
 <div class="wrap">
     <header>
         <a class="brand" href="https://www.ciphravpn.com/">
-            <span class="brand-badge">C</span>
+            <img src="./assets/logo.png" alt="Ciphra VPN Logo" class="brand-logo" width="36" height="36">
             <span>Ciphra VPN — Official Mirror</span>
         </a>
         <div class="lang-tabs" role="tablist" aria-label="Language">
@@ -160,8 +162,8 @@
             <h1>Ciphra VPN — Fast, Private VPN for Windows &amp; Android</h1>
             <p class="lead">Privacy-focused VPN operated by CIPHRA SOFTWARE (Vancouver, Canada). Start a 7-day free trial (3 GB on free servers) with no email, phone number, or credit card required. Strong encryption, built-in split tunneling, and no browsing activity logs.</p>
             <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Download Android APK (Direct)</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Download Windows (.exe)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Download Android APK (Direct)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>Download Windows (.exe)</a>
                 <a class="btn btn-secondary" href="https://www.ciphravpn.com/">Visit Official Website &rarr;</a>
             </div>
             <p class="note">Backup mirror links available below if ciphravpn.com is restricted on your network. Windows 10/11 (64-bit) &amp; Android 8.0+ only (no iOS/macOS).</p>
@@ -225,8 +227,8 @@
             <h1>Ciphra VPN — быстрый приватный VPN для Windows и Android</h1>
             <p class="lead">7-дневный пробный период (3 ГБ на бесплатных серверах) без email, телефона и карты. Прямой подписанный Android APK с автообновлением, Windows .exe без прав администратора, раздельное туннелирование и оплата BTC/ETH/USDT или Telegram Stars.</p>
             <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Скачать Android APK (прямой)</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Скачать Windows (.exe)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Скачать Android APK (прямой)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>Скачать Windows (.exe)</a>
                 <a class="btn btn-secondary" href="https://www.ciphravpn.com/ru/">Официальный сайт &rarr;</a>
             </div>
             <p class="note">Резервные зеркала на ciphra.uk ниже. Поддерживаются Windows 10/11 (64-бит) и Android 8.0+ (без iOS/macOS).</p>
@@ -273,8 +275,8 @@
             <h1>Ciphra VPN — 安卓 APK 直装与 Windows 隐私 VPN</h1>
             <p class="lead">由加拿大温哥华 CIPHRA SOFTWARE 运营。7 天免费试用（免费服务器含 3 GB 流量），无需邮箱、手机号或信用卡。内置分离隧道，不记录浏览历史，高级版无限流量（支持 BTC/ETH/USDT、Telegram Stars 和银行卡）。</p>
             <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">下载安卓 APK（直装）</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">下载 Windows (.exe)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>下载安卓 APK（直装）</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>下载 Windows (.exe)</a>
                 <a class="btn btn-secondary" href="https://www.ciphravpn.com/zh/">访问中文官网 &rarr;</a>
             </div>
             <p class="note">下方同时提供 ciphra.uk 备用下载线路。仅支持 Windows 10/11（64位）与 Android 8.0+。</p>
@@ -321,8 +323,8 @@
             <h1>دانلود مستقیم فیلتر شکن Ciphra VPN برای اندروید و ویندوز</h1>
             <p class="lead">۷ روز آزمایش رایگان (۳ گیگابایت روی سرورهای رایگان) بدون ایمیل، شماره موبایل یا کارت بانکی. فایل مستقیم و امضاشده APK برای سامسونگ و شیائومی بدون Google Play و نصب‌کننده مستقیم .exe برای ویندوز ۱۰ و ۱۱.</p>
             <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">دانلود مستقیم APK اندروید</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">دانلود مستقیم ویندوز (.exe)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>دانلود مستقیم APK اندروید</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>دانلود مستقیم ویندوز (.exe)</a>
                 <a class="btn btn-secondary" href="https://www.ciphravpn.com/fa/download">صفحه رسمی دانلود &larr;</a>
             </div>
             <p class="note">در صورت محدودیت دامنه اصلی، از لینک کمکی ciphra.uk در پایین استفاده کنید. ویژه ویندوز ۱۰/۱۱ (۶۴ بیت) و اندروید ۸.۰+.</p>
@@ -362,7 +364,7 @@
     </main>
 
     <footer>
-        <span>&copy; 2026 CIPHRA SOFTWARE · Vancouver, Canada · <a href="mailto:support@ciphravpn.com">support@ciphravpn.com</a></span>
+        <span class="footer-brand"><img src="./assets/footer_icon.png" alt="Ciphra VPN Logo" width="24" height="24" loading="lazy">&copy; 2026 CIPHRA SOFTWARE · Vancouver, Canada · <a href="mailto:support@ciphravpn.com">support@ciphravpn.com</a></span>
         <span>
             <a href="https://www.ciphravpn.com/">Website</a> ·
             <a href="https://www.ciphra.uk/">Mirror (ciphra.uk)</a> ·
