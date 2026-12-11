@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ciphra VPN — Official Download Mirror &amp; Links (Windows &amp; Android)</title>
-    <meta name="description" content="Official GitHub Pages mirror for Ciphra VPN. Download Windows (.exe / Microsoft Store) and Android (signed Direct APK / Google Play). 7-day free trial (3 GB), no email required.">
+    <title>Ciphra VPN — Official Download Mirror &amp; Release Hub (Windows &amp; Android)</title>
+    <meta name="description" content="A VPN that doesn't know who you are. Official GitHub Pages mirror for Ciphra VPN (Windows & Android). 7-day free trial (3 GB), anonymous token, signed Direct APK, no browsing logs.">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ciphra VPN — Official Download Mirror (Windows &amp; Android)">
-    <meta property="og:description" content="Privacy-focused VPN for Windows and Android operated by CIPHRA SOFTWARE (Vancouver, Canada). 7-day free trial (3 GB on free servers), no email, no browsing logs.">
+    <meta property="og:title" content="Ciphra VPN — A VPN that doesn't know who you are">
+    <meta property="og:description" content="Privacy-first VPN for Windows and Android from Vancouver, Canada. 7-day free trial (3 GB) with an anonymous token — no email, no phone, no card.">
     <meta property="og:url" content="https://ciphra-software.github.io/">
     <meta property="og:image" content="https://www.ciphravpn.com/assets/og-image.png">
     <link rel="icon" type="image/png" href="./favicon.png">
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <script type="application/ld+json">
     {
@@ -30,6 +33,7 @@
       },
       "sameAs": [
         "https://www.ciphravpn.com/",
+        "https://ciphra-software.github.io/",
         "https://github.com/ciphra-software",
         "https://github.com/ciphravpn",
         "https://t.me/ciphravpn_bot",
@@ -41,7 +45,6 @@
       ]
     }
     </script>
-
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -62,334 +65,771 @@
 
     <style>
         :root {
-            --bg: #0A0A0F;
-            --surface: #12121A;
-            --border: rgba(255, 255, 255, 0.1);
-            --primary: #0066FF;
-            --primary-hover: #257BFF;
-            --text: #F5F5F7;
-            --muted: #A1A1B0;
+            --paper: #F6F5F0;
+            --surface: #FFFFFF;
+            --surface-soft: #EFECE5;
+            --ink: #111214;
+            --ink-muted: #52555E;
+            --ink-subtle: #7B7F8A;
+            --cobalt: #0052FF;
+            --cobalt-hover: #0041CC;
+            --orange: #FF4D00;
+            --border: #DFDDD5;
+            --border-strong: #C9C6BC;
+            --shadow-card: 0 1px 2px rgba(17, 18, 20, 0.04), 0 10px 30px rgba(17, 18, 20, 0.05);
+            --shadow-hover: 0 4px 12px rgba(17, 18, 20, 0.06), 0 18px 40px rgba(0, 82, 255, 0.08);
+            --radius: 16px;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.65;
-            min-height: 100vh;
+            font-family: var(--font-sans);
+            background-color: var(--paper);
+            background-image: radial-gradient(rgba(17, 18, 20, 0.055) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
-        a { color: #60A5FA; text-decoration: none; }
+        a { color: var(--cobalt); text-decoration: none; }
         a:hover { text-decoration: underline; }
-        .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-        header {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-            gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+        /* Top Navigation */
+        .topbar {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(246, 245, 240, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
-        .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; color: var(--text); }
-        .brand-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: contain; display: block; }
-        .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-        .footer-brand { display: inline-flex; align-items: center; gap: 8px; }
-        .footer-brand img { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; }
-        .lang-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-        .lang-btn {
-            background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-            padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+        .topbar-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; height: 70px;
         }
-        .lang-btn.active, .lang-btn:hover { color: #fff; border-color: var(--primary); background: rgba(0, 102, 255, 0.16); }
-        .hero { padding: 40px 0 28px; }
-        .pill {
-            display: inline-block; padding: 4px 12px; border-radius: 999px;
-            background: rgba(0, 102, 255, 0.14); border: 1px solid rgba(0, 102, 255, 0.35);
-            color: #93C5FD; font-size: 0.85rem; margin-bottom: 14px;
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; color: var(--ink);
         }
-        h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 14px; }
-        .lead { color: var(--muted); font-size: 1.05rem; max-width: 720px; margin-bottom: 24px; }
-        .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
-            border: 1px solid var(--border); transition: background 0.15s ease;
-        }
-        .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .btn-primary:hover { background: var(--primary-hover); text-decoration: none; }
-        .btn-secondary { background: var(--surface); color: var(--text); }
-        .btn-secondary:hover { border-color: var(--primary); text-decoration: none; }
-        .note { color: var(--muted); font-size: 0.88rem; }
-        h2 { font-size: 1.35rem; margin: 36px 0 16px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-        .card {
+        .brand:hover { text-decoration: none; }
+        .brand img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-links a { font-size: 0.92rem; font-weight: 500; color: var(--ink-muted); transition: color 0.15s; }
+        .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+        .lang-pill {
+            display: inline-flex; align-items: center; padding: 4px;
             background: var(--surface); border: 1px solid var(--border);
-            border-radius: 12px; padding: 20px;
+            border-radius: 999px; gap: 2px;
         }
-        .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-        .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
-        .card-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.88rem; }
-        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-        table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.92rem; }
-        th, td { padding: 12px 16px; text-align: start; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        thead th { background: rgba(0, 102, 255, 0.12); color: var(--text); }
-        tbody td { color: var(--muted); }
-        tbody td:first-child { color: var(--text); font-weight: 600; }
+        .lang-btn {
+            border: none; background: transparent; color: var(--ink-muted);
+            font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600;
+            padding: 5px 11px; border-radius: 999px; cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .lang-btn:hover { color: var(--ink); }
+        .lang-btn.active { background: var(--ink); color: #FFFFFF; }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 72px 0 48px;
+        }
+        .hero-kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 14px; border-radius: 999px;
+            background: var(--surface); border: 1px solid var(--border);
+            font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+            text-transform: uppercase; color: var(--ink-muted);
+            margin-bottom: 22px;
+        }
+        .dot-live {
+            width: 7px; height: 7px; border-radius: 50%; background: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.18);
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 5.2vw, 4rem);
+            font-weight: 800; line-height: 1.07; letter-spacing: -0.035em;
+            max-width: 780px; margin: 0 auto 20px; color: var(--ink);
+            text-wrap: balance;
+        }
+        .hero-sub {
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            color: var(--ink-muted); max-width: 620px; margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+        .cta-row {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 12px; margin-bottom: 18px;
+        }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 14px 24px; border-radius: 10px; font-weight: 600; font-size: 0.96rem;
+            border: 1px solid transparent; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            cursor: pointer;
+        }
+        .btn:hover { transform: translateY(-1px); text-decoration: none; }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .btn-cobalt {
+            background: var(--cobalt); color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0, 82, 255, 0.28);
+        }
+        .btn-cobalt:hover { background: var(--cobalt-hover); box-shadow: 0 8px 22px rgba(0, 82, 255, 0.34); }
+        .btn-ink {
+            background: var(--ink); color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(17, 18, 20, 0.18);
+        }
+        .btn-ink:hover { background: #262930; box-shadow: 0 8px 20px rgba(17, 18, 20, 0.24); }
+        .btn-outline {
+            background: var(--surface); color: var(--ink); border-color: var(--border-strong);
+        }
+        .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); }
+        .sub-links {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 8px 14px; font-size: 0.86rem; color: var(--ink-subtle);
+        }
+        .sub-links a { color: var(--ink-muted); font-weight: 500; }
+        .sub-links a:hover { color: var(--cobalt); }
+
+        /* Swiss Tactile Bento Grid */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin: 16px 0 64px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow-card);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            display: flex; flex-direction: column;
+        }
+        .card:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .card-eyebrow {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--ink-subtle);
+            margin-bottom: 10px;
+        }
+        .card-eyebrow::before {
+            content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--orange);
+        }
+        .card h2 {
+            font-size: 1.22rem; font-weight: 700; letter-spacing: -0.02em;
+            color: var(--ink); margin-bottom: 16px;
+        }
+
+        /* Card 1: Interactive Anonymous Token Passport */
+        .passport-box {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: auto;
+        }
+        .passport-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            box-shadow: 0 4px 12px rgba(17, 18, 20, 0.05);
+        }
+        .passport-title {
+            font-size: 0.72rem; font-weight: 600; color: var(--ink-subtle);
+            margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .token-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: var(--paper); border: 1px solid var(--border);
+            border-radius: 8px; padding: 9px 12px;
+            font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; color: var(--ink);
+            margin-bottom: 14px;
+        }
+        .token-actions { display: flex; gap: 6px; }
+        .icon-btn {
+            border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+            border-radius: 6px; padding: 4px 7px; font-size: 0.72rem; font-weight: 600;
+            cursor: pointer; font-family: var(--font-sans);
+        }
+        .icon-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+        .passport-foot {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .barcode {
+            height: 20px; flex: 1; opacity: 0.35;
+            background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px);
+        }
+        .switch-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--cobalt); color: #fff; border: none; border-radius: 999px;
+            padding: 4px 10px 4px 12px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+            transition: background 0.15s;
+        }
+        .switch-btn.off { background: var(--ink-subtle); }
+        .switch-knob { width: 12px; height: 12px; border-radius: 50%; background: #fff; display: inline-block; }
+
+        /* Card 2: 8-Country Interactive Hub Map */
+        .map-stage {
+            position: relative;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: auto;
+        }
+        .map-svg { width: 100%; height: 146px; display: block; }
+        .hub-chips {
+            display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+        }
+        .hub-chip {
+            border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+            font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+            padding: 3px 8px; border-radius: 6px; cursor: pointer; transition: all 0.15s;
+        }
+        .hub-chip.active, .hub-chip:hover {
+            background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF;
+        }
+        .hub-caption {
+            margin-top: 8px; font-size: 0.78rem; color: var(--ink-muted); min-height: 1.4em;
+        }
+
+        /* Card 3: Transparent Pricing & Crypto */
+        .price-rows { margin-top: 4px; }
+        .price-row {
+            display: flex; align-items: baseline; justify-content: space-between;
+            padding: 12px 0; border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+        .price-row:last-of-type { border-bottom: none; }
+        .price-label { color: var(--ink-muted); font-weight: 500; }
+        .price-val { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+        .price-val.accent { color: var(--cobalt); }
+        .pay-strip {
+            margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+        }
+        .pay-label { font-size: 0.74rem; font-weight: 600; color: var(--ink-subtle); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .pay-badges {
+            display: flex; flex-wrap: wrap; gap: 7px;
+        }
+        .pay-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 5px 10px; border-radius: 8px;
+            background: var(--paper); border: 1px solid var(--border);
+            font-size: 0.76rem; font-weight: 600; color: var(--ink);
+        }
+
+        /* Secondary Sections */
+        .section { padding: 48px 0; border-top: 1px solid var(--border); }
+        .section-head {
+            display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+            gap: 16px; margin-bottom: 24px;
+        }
+        .section-head h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.025em; }
+        .section-head p { color: var(--ink-muted); max-width: 560px; font-size: 0.95rem; }
+
+        .mirror-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px;
+        }
+        .mirror-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 14px; padding: 22px;
+        }
+        .mirror-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+        .mirror-card p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 14px; }
+        .mirror-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+            background: var(--paper); border: 1px solid var(--border); color: var(--ink);
+            transition: all 0.15s;
+        }
+        .chip-link:hover { border-color: var(--cobalt); color: var(--cobalt); text-decoration: none; }
+        .chip-link.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+        .chip-link.primary:hover { background: var(--cobalt-hover); color: #fff; }
+
+        .table-wrap {
+            overflow-x: auto; background: var(--surface);
+            border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: var(--shadow-card);
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }
+        th, td { padding: 14px 18px; text-align: start; border-bottom: 1px solid var(--border); }
+        thead th {
+            background: var(--surface-soft); font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--ink-muted); font-weight: 700;
+        }
+        tbody td:first-child { font-weight: 600; color: var(--ink); }
+        tbody td { color: var(--ink-muted); }
         tbody tr:last-child td { border-bottom: none; }
-        .locale-panel { display: none; }
-        .locale-panel.active { display: block; }
+
+        /* Footer */
         footer {
-            margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
-            color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap;
-            justify-content: space-between; gap: 12px;
+            border-top: 1px solid var(--border);
+            padding: 36px 0 48px;
+            margin-top: 24px;
+            font-size: 0.86rem; color: var(--ink-muted);
+        }
+        .footer-inner {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+        }
+        .footer-brand { display: inline-flex; align-items: center; gap: 10px; }
+        .footer-brand img { width: 26px; height: 26px; border-radius: 6px; }
+        .footer-nav { display: flex; flex-wrap: wrap; gap: 16px; }
+        .footer-nav a { color: var(--ink-muted); font-weight: 500; }
+        .footer-nav a:hover { color: var(--cobalt); }
+
+        @media (max-width: 960px) {
+            .bento { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 600px) {
+            .hero { padding: 48px 0 36px; }
+            .btn { width: 100%; }
         }
     </style>
 </head>
 <body>
-<div class="wrap">
-    <header>
+<header class="topbar">
+    <div class="container topbar-inner">
         <a class="brand" href="https://www.ciphravpn.com/">
-            <img src="./assets/logo.png" alt="Ciphra VPN Logo" class="brand-logo" width="36" height="36">
-            <span>Ciphra VPN — Official Mirror</span>
+            <img src="./assets/logo.png" alt="Ciphra VPN Logo" width="32" height="32">
+            <span>Ciphra VPN</span>
         </a>
-        <div class="lang-tabs" role="tablist" aria-label="Language">
-            <button class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
-            <button class="lang-btn" data-lang="ru" role="tab" aria-selected="false">Русский</button>
-            <button class="lang-btn" data-lang="zh" role="tab" aria-selected="false">中文</button>
-            <button class="lang-btn" data-lang="fa" role="tab" aria-selected="false">فارسی</button>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="#downloads" data-i18n="nav_downloads">Downloads</a>
+            <a href="#facts" data-i18n="nav_pricing">Pricing</a>
+            <a href="https://www.ciphravpn.com/servers" data-i18n="nav_servers">8 Countries</a>
+            <a href="https://www.ciphravpn.com/trust" data-i18n="nav_trust">Trust</a>
+        </nav>
+        <div class="lang-pill" role="tablist" aria-label="Language">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="zh">ZH</button>
+            <button class="lang-btn" data-lang="fa">FA</button>
         </div>
-    </header>
+    </div>
+</header>
 
-    <!-- ENGLISH -->
-    <main class="locale-panel active" id="panel-en" lang="en" dir="ltr">
-        <section class="hero">
-            <span class="pill">Official GitHub Pages Download Mirror · CIPHRA SOFTWARE</span>
-            <h1>Ciphra VPN — Fast, Private VPN for Windows &amp; Android</h1>
-            <p class="lead">Privacy-focused VPN operated by CIPHRA SOFTWARE (Vancouver, Canada). Start a 7-day free trial (3 GB on free servers) with no email, phone number, or credit card required. Strong encryption, built-in split tunneling, and no browsing activity logs.</p>
-            <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Download Android APK (Direct)</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>Download Windows (.exe)</a>
-                <a class="btn btn-secondary" href="https://www.ciphravpn.com/">Visit Official Website &rarr;</a>
-            </div>
-            <p class="note">Backup mirror links available below if ciphravpn.com is restricted on your network. Windows 10/11 (64-bit) &amp; Android 8.0+ only (no iOS/macOS).</p>
-        </section>
+<main class="container">
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-kicker">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span data-i18n="kicker">Official GitHub Pages Release Mirror · CIPHRA SOFTWARE</span>
+        </div>
+        <h1 data-i18n="h1">A VPN that doesn't know who you are.</h1>
+        <p class="hero-sub" data-i18n="sub">Privacy-first VPN for Windows and Android from Vancouver, Canada. Start a 7-day free trial (3 GB on free servers) with an anonymous token — no email, no phone, no card.</p>
+        <div class="cta-row">
+            <a class="btn btn-cobalt" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+                <span data-i18n="cta_apk">Download Android APK</span>
+            </a>
+            <a class="btn btn-ink" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>
+                <span data-i18n="cta_win">Download Windows .exe</span>
+            </a>
+        </div>
+        <div class="sub-links">
+            <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
+            <span>&middot;</span>
+            <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
+            <span>&middot;</span>
+            <a href="https://www.ciphra.uk/" data-i18n="mirror_link">Backup Mirror (ciphra.uk)</a>
+            <span>&middot;</span>
+            <a href="https://www.ciphravpn.com/" id="official-site-link" data-i18n="site_link">ciphravpn.com &rarr;</a>
+        </div>
+    </section>
 
-        <h2>Direct &amp; Store Downloads</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Android (8.0+) — Signed Direct APK</h3>
-                <p>No Google Play required. Includes automatic in-app updates and per-app split tunneling.</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Primary APK</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Backup Mirror (ciphra.uk)</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
+    <!-- 3-Card Tactile Swiss Bento Grid -->
+    <section class="bento" aria-label="Core architecture">
+        <!-- Card 1: Anonymous Digital Passport -->
+        <article class="card">
+            <span class="card-eyebrow" data-i18n="c1_eyebrow">No Email Required</span>
+            <h2 data-i18n="c1_title">Auto-generated session token</h2>
+            <div class="passport-box">
+                <div class="passport-card">
+                    <div class="passport-title">
+                        <span data-i18n="c1_pass">Anonymous Session Token</span>
+                        <span id="token-status" style="color:var(--cobalt);font-weight:700;">READY</span>
+                    </div>
+                    <div class="token-row">
+                        <span id="demo-token">••••-8K3P-••••</span>
+                        <div class="token-actions">
+                            <button type="button" class="icon-btn" id="regen-token" title="Generate demo token">&#x21BB;</button>
+                            <button type="button" class="icon-btn" id="copy-token" data-i18n="copy">Copy</button>
+                        </div>
+                    </div>
+                    <div class="passport-foot">
+                        <div class="barcode" aria-hidden="true"></div>
+                        <button type="button" class="switch-btn" id="tunnel-toggle" aria-pressed="true">
+                            <span id="tunnel-label">ON</span>
+                            <span class="switch-knob"></span>
+                        </button>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <h3>Windows 10 &amp; 11 (64-bit)</h3>
-                <p>Standalone .exe installs without admin rights (&lt;50 MB). Also available on Microsoft Store.</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Primary .exe</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Backup Mirror (ciphra.uk)</a>
-                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
+        </article>
+
+        <!-- Card 2: 8 Verified Server Hubs -->
+        <article class="card">
+            <span class="card-eyebrow" data-i18n="c2_eyebrow">8 Verified Server Hubs</span>
+            <h2 data-i18n="c2_title">North America, Europe &amp; Asia</h2>
+            <div class="map-stage">
+                <svg class="map-svg" viewBox="0 0 360 150" role="img" aria-label="8 server countries map">
+                    <defs>
+                        <pattern id="swiss-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="2" r="1.15" fill="#D4D2C9"/>
+                        </pattern>
+                    </defs>
+                    <!-- Stylized continent silhouettes filled with Swiss dot grid -->
+                    <path d="M22,34 Q55,18 96,34 Q106,58 84,82 Q66,94 46,84 Q24,68 22,34 Z" fill="url(#swiss-dots)"/>
+                    <path d="M150,24 Q192,16 226,34 Q228,62 198,74 Q168,72 152,54 Z" fill="url(#swiss-dots)"/>
+                    <path d="M234,36 Q286,28 330,48 Q336,84 304,116 Q268,120 250,92 Q232,68 234,36 Z" fill="url(#swiss-dots)"/>
+                    <path d="M168,80 Q204,78 214,112 Q196,138 176,128 Q162,106 168,80 Z" fill="url(#swiss-dots)"/>
+                    <!-- Subtle connection arcs -->
+                    <path d="M72,56 Q128,22 178,44" fill="none" stroke="rgba(0,82,255,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <path d="M192,48 Q242,40 296,82" fill="none" stroke="rgba(0,82,255,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <!-- 8 Real Server Hub Dots -->
+                    <g id="map-pins">
+                        <circle data-code="US" cx="72" cy="56" r="5" fill="#0052FF" opacity="0.22"/><circle data-code="US" cx="72" cy="56" r="3" fill="#0052FF"/>
+                        <circle data-code="UK" cx="164" cy="40" r="5" fill="#0052FF" opacity="0.22"/><circle data-code="UK" cx="164" cy="40" r="3" fill="#0052FF"/>
+                        <circle data-code="FR" cx="170" cy="52" r="5" fill="#0052FF" opacity="0.22"/><circle data-code="FR" cx="170" cy="52" r="3" fill="#0052FF"/>
+                        <circle data-code="NL" cx="177" cy="41" r="5" fill="#0052FF" opacity="0.22"/><circle data-code="NL" cx="177" cy="41" r="3" fill="#0052FF"/>
+                        <circle data-code="DE" cx="186" cy="46" r="6" fill="#FF4D00" opacity="0.24"/><circle data-code="DE" cx="186" cy="46" r="3.5" fill="#0052FF"/>
+                        <circle data-code="CZ" cx="195" cy="52" r="5" fill="#0052FF" opacity="0.22"/><circle data-code="CZ" cx="195" cy="52" r="3" fill="#0052FF"/>
+                        <circle data-code="HK" cx="298" cy="82" r="5" fill="#0052FF" opacity="0.22"/><circle data-code="HK" cx="298" cy="82" r="3" fill="#0052FF"/>
+                        <circle data-code="SG" cx="288" cy="108" r="5" fill="#0052FF" opacity="0.22"/><circle data-code="SG" cx="288" cy="108" r="3" fill="#0052FF"/>
+                    </g>
+                </svg>
+                <div class="hub-chips" id="hub-chips">
+                    <button type="button" class="hub-chip active" data-hub="DE">DE</button>
+                    <button type="button" class="hub-chip" data-hub="NL">NL</button>
+                    <button type="button" class="hub-chip" data-hub="UK">UK</button>
+                    <button type="button" class="hub-chip" data-hub="FR">FR</button>
+                    <button type="button" class="hub-chip" data-hub="CZ">CZ</button>
+                    <button type="button" class="hub-chip" data-hub="US">US</button>
+                    <button type="button" class="hub-chip" data-hub="SG">SG</button>
+                    <button type="button" class="hub-chip" data-hub="HK">HK</button>
+                </div>
+                <p class="hub-caption" id="hub-caption">Germany · Central Europe low-latency routing</p>
+            </div>
+        </article>
+
+        <!-- Card 3: Transparent Pricing & Crypto -->
+        <article class="card">
+            <span class="card-eyebrow" data-i18n="c3_eyebrow">Transparent Pricing</span>
+            <h2 data-i18n="c3_title">Pricing &amp; payments</h2>
+            <div class="price-rows">
+                <div class="price-row">
+                    <span class="price-label" data-i18n="p_trial">7-Day Free Trial</span>
+                    <span class="price-val accent">$0 (3 GB)</span>
+                </div>
+                <div class="price-row">
+                    <span class="price-label" data-i18n="p_mo">Monthly Premium</span>
+                    <span class="price-val">$4.99 / mo</span>
+                </div>
+                <div class="price-row">
+                    <span class="price-label" data-i18n="p_qtr">Quarterly (−20%)</span>
+                    <span class="price-val">$11.99 / 3 mo</span>
+                </div>
+                <div class="price-row">
+                    <span class="price-label" data-i18n="p_yr">Annual (−33%)</span>
+                    <span class="price-val">$39.99 / yr</span>
                 </div>
             </div>
-            <div class="card">
-                <h3>Official Links &amp; Guides</h3>
-                <p>Pricing, server locations, logging policy, business dedicated IPs, and setup guides.</p>
-                <div class="card-links">
-                    <a href="https://www.ciphravpn.com/free-trial-vpn">7-Day Free Trial</a>
-                    <a href="https://www.ciphravpn.com/crypto-vpn">Crypto &amp; Telegram</a>
-                    <a href="https://www.ciphravpn.com/servers">8 Server Countries</a>
-                    <a href="https://www.ciphravpn.com/trust">Trust Center</a>
-                    <a href="https://www.ciphravpn.com/guides/">Setup Guides</a>
-                    <a href="https://www.ciphravpn.com/business">For Business</a>
+            <div class="pay-strip">
+                <div class="pay-label" data-i18n="pay_methods">Accepted Payments</div>
+                <div class="pay-badges">
+                    <span class="pay-badge">BTC</span>
+                    <span class="pay-badge">ETH</span>
+                    <span class="pay-badge">USDT</span>
+                    <span class="pay-badge">Telegram Stars</span>
+                    <span class="pay-badge">Card / Play</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Direct & Backup Download Mirrors -->
+    <section class="section" id="downloads">
+        <div class="section-head">
+            <div>
+                <h2 data-i18n="dl_title">Direct &amp; Backup Mirror Downloads</h2>
+                <p data-i18n="dl_sub">Official signed installers with secondary ciphra.uk fallback links if the primary domain is filtered on your network.</p>
+            </div>
+            <a class="btn btn-outline" href="https://www.ciphravpn.com/download" id="dl-official-btn" data-i18n="dl_all">Open Official Download Page &rarr;</a>
+        </div>
+        <div class="mirror-grid">
+            <div class="mirror-card">
+                <h3 data-i18n="m_android_h">Android 8.0+ (Signed Direct APK)</h3>
+                <p data-i18n="m_android_p">No Google Play required. Supports in-app auto-updates and per-app split tunneling.</p>
+                <div class="mirror-links">
+                    <a class="chip-link primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk" data-i18n="m_primary_apk">Primary APK</a>
+                    <a class="chip-link" href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk" data-i18n="m_backup_apk">Mirror (ciphra.uk)</a>
+                    <a class="chip-link" href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
+                </div>
+            </div>
+            <div class="mirror-card">
+                <h3 data-i18n="m_win_h">Windows 10 &amp; 11 (64-bit)</h3>
+                <p data-i18n="m_win_p">Standalone .exe installs without administrator rights (&lt;50 MB). Domain, IP &amp; Bypass LAN split tunneling.</p>
+                <div class="mirror-links">
+                    <a class="chip-link primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe" data-i18n="m_primary_win">Primary .exe</a>
+                    <a class="chip-link" href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe" data-i18n="m_backup_win">Mirror (ciphra.uk)</a>
+                    <a class="chip-link" href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
+                </div>
+            </div>
+            <div class="mirror-card">
+                <h3 data-i18n="m_docs_h">Guides, Business &amp; Privacy Docs</h3>
+                <p data-i18n="m_docs_p">Explore step-by-step setup guides, full logging disclosures, crypto payments, and dedicated team IPs.</p>
+                <div class="mirror-links">
+                    <a class="chip-link" href="https://www.ciphravpn.com/free-trial-vpn" data-i18n="l_trial">Free Trial</a>
+                    <a class="chip-link" href="https://www.ciphravpn.com/crypto-vpn" data-i18n="l_crypto">Crypto &amp; Telegram</a>
+                    <a class="chip-link" href="https://www.ciphravpn.com/guides/" data-i18n="l_guides">Setup Guides</a>
+                    <a class="chip-link" href="https://www.ciphravpn.com/business" data-i18n="l_biz">For Business</a>
                 </div>
             </div>
         </div>
+    </section>
 
-        <h2>Verified Product Facts</h2>
+    <!-- Verified Facts Table -->
+    <section class="section" id="facts">
+        <div class="section-head">
+            <div>
+                <h2 data-i18n="facts_title">Verified Product &amp; Privacy Facts</h2>
+                <p data-i18n="facts_sub">Clear disclosures with zero inflated claims. Operated directly by CIPHRA SOFTWARE in Vancouver, Canada.</p>
+            </div>
+        </div>
         <div class="table-wrap">
             <table>
-                <thead><tr><th>Item</th><th>Details</th></tr></thead>
+                <thead>
+                    <tr><th data-i18n="th_spec">Specification</th><th data-i18n="th_val">Verified Details</th></tr>
+                </thead>
                 <tbody>
-                    <tr><td>Operator</td><td>CIPHRA SOFTWARE, Vancouver, Canada (<a href="mailto:support@ciphravpn.com">support@ciphravpn.com</a>)</td></tr>
-                    <tr><td>Free Trial</td><td>7-day free trial on free servers with 3 GB of data — no email, phone, or credit card</td></tr>
-                    <tr><td>Premium Plans</td><td>$4.99/month · $11.99/quarter (save 20%) · $39.99/year (save 33%) — unlimited bandwidth</td></tr>
-                    <tr><td>Payment Methods</td><td>Card (Stripe), Crypto (BTC, ETH, USDT), Telegram Stars (<a href="https://t.me/ciphravpn_bot">@ciphravpn_bot</a>), Google Play</td></tr>
-                    <tr><td>Server Locations (8)</td><td>United States, United Kingdom, Germany, France, Netherlands, Czech Republic, Singapore, Hong Kong</td></tr>
-                    <tr><td>Logging Policy</td><td>No browsing history, DNS query, traffic content, or visited-site logs; minimal operational metadata (server access logs deleted after 30 days)</td></tr>
-                    <tr><td>Refund Policy</td><td>30-day money-back guarantee on eligible methods; crypto &amp; Telegram payments are fixed-period and non-refundable</td></tr>
+                    <tr><td data-i18n="r_plat_k">Supported Platforms</td><td data-i18n="r_plat_v">Windows 10/11 (64-bit) &amp; Android 8.0+ only (no iOS or macOS apps)</td></tr>
+                    <tr><td data-i18n="r_trial_k">Free Trial Terms</td><td data-i18n="r_trial_v">7-day free trial on free servers with 3 GB of data — no email, phone, or credit card; never auto-charges</td></tr>
+                    <tr><td data-i18n="r_prem_k">Premium Unlimited</td><td data-i18n="r_prem_v">$4.99/month · $11.99/quarter (save 20%) · $39.99/year (save 33%) — unlimited bandwidth across all 8 countries</td></tr>
+                    <tr><td data-i18n="r_log_k">Logging Policy</td><td data-i18n="r_log_v">No browsing history, DNS queries, traffic content, or visited sites. Minimal operational metadata only (server access logs deleted after 30 days)</td></tr>
+                    <tr><td data-i18n="r_ref_k">Refund Policy</td><td data-i18n="r_ref_v">30-day money-back guarantee on eligible payment methods; cryptocurrency &amp; Telegram Stars (@ciphravpn_bot) are fixed-period and non-refundable</td></tr>
                 </tbody>
             </table>
         </div>
-    </main>
+    </section>
+</main>
 
-    <!-- RUSSIAN -->
-    <main class="locale-panel" id="panel-ru" lang="ru" dir="ltr">
-        <section class="hero">
-            <span class="pill">Официальное зеркало GitHub Pages · CIPHRA SOFTWARE</span>
-            <h1>Ciphra VPN — быстрый приватный VPN для Windows и Android</h1>
-            <p class="lead">7-дневный пробный период (3 ГБ на бесплатных серверах) без email, телефона и карты. Прямой подписанный Android APK с автообновлением, Windows .exe без прав администратора, раздельное туннелирование и оплата BTC/ETH/USDT или Telegram Stars.</p>
-            <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Скачать Android APK (прямой)</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>Скачать Windows (.exe)</a>
-                <a class="btn btn-secondary" href="https://www.ciphravpn.com/ru/">Официальный сайт &rarr;</a>
-            </div>
-            <p class="note">Резервные зеркала на ciphra.uk ниже. Поддерживаются Windows 10/11 (64-бит) и Android 8.0+ (без iOS/macOS).</p>
-        </section>
-
-        <h2>Прямые ссылки и резервные зеркала</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Android (8.0+) — прямой APK</h3>
-                <p>Не требует Google Play. Автообновление внутри приложения и выбор приложений в раздельном туннелировании.</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Основной APK</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Зеркало (ciphra.uk)</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
-                </div>
-            </div>
-            <div class="card">
-                <h3>Windows 10 и 11 (64-бит)</h3>
-                <p>Автономный .exe устанавливается без прав администратора (&lt;50 МБ) или через Microsoft Store.</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Основной .exe</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Зеркало (ciphra.uk)</a>
-                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
-                </div>
-            </div>
-            <div class="card">
-                <h3>Полезные разделы</h3>
-                <p>Пробный период, оплата без зарубежной карты, 8 стран серверов и пошаговые гайды.</p>
-                <div class="card-links">
-                    <a href="https://www.ciphravpn.com/ru/free-trial-vpn">7 дней бесплатно</a>
-                    <a href="https://www.ciphravpn.com/ru/crypto-vpn">Крипта и Telegram Stars</a>
-                    <a href="https://www.ciphravpn.com/ru/servers">8 стран серверов</a>
-                    <a href="https://www.ciphravpn.com/ru/guides/">Руководства</a>
-                    <a href="https://www.ciphravpn.com/ru/business">Для бизнеса</a>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- CHINESE -->
-    <main class="locale-panel" id="panel-zh" lang="zh-Hans" dir="ltr">
-        <section class="hero">
-            <span class="pill">官方 GitHub Pages 备用下载镜像 · CIPHRA SOFTWARE</span>
-            <h1>Ciphra VPN — 安卓 APK 直装与 Windows 隐私 VPN</h1>
-            <p class="lead">由加拿大温哥华 CIPHRA SOFTWARE 运营。7 天免费试用（免费服务器含 3 GB 流量），无需邮箱、手机号或信用卡。内置分离隧道，不记录浏览历史，高级版无限流量（支持 BTC/ETH/USDT、Telegram Stars 和银行卡）。</p>
-            <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>下载安卓 APK（直装）</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>下载 Windows (.exe)</a>
-                <a class="btn btn-secondary" href="https://www.ciphravpn.com/zh/">访问中文官网 &rarr;</a>
-            </div>
-            <p class="note">下方同时提供 ciphra.uk 备用下载线路。仅支持 Windows 10/11（64位）与 Android 8.0+。</p>
-        </section>
-
-        <h2>官方下载与备用线路</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>安卓（Android 8.0+）直装 APK</h3>
-                <p>无需 Google Play，官方签名，支持应用内自动更新与按应用分离隧道（国内应用直连）。</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">主线路 APK</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">备用线路 (ciphra.uk)</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
-                </div>
-            </div>
-            <div class="card">
-                <h3>Windows 10 / 11（64位）</h3>
-                <p>独立 .exe 安装包无需管理员权限，也提供 Microsoft Store 版本。</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">主线路 .exe</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">备用线路 (ciphra.uk)</a>
-                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
-                </div>
-            </div>
-            <div class="card">
-                <h3>中文指南与专题</h3>
-                <p>7天试用、加密货币付款、8国节点（含香港与新加坡）以及安装分流教程。</p>
-                <div class="card-links">
-                    <a href="https://www.ciphravpn.com/zh/free-trial-vpn">7天免费试用</a>
-                    <a href="https://www.ciphravpn.com/zh/crypto-vpn">加密货币支付</a>
-                    <a href="https://www.ciphravpn.com/zh/servers">8国服务器</a>
-                    <a href="https://www.ciphravpn.com/zh/guides/">中文指南</a>
-                    <a href="https://www.ciphravpn.com/zh/business">企业版</a>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- PERSIAN -->
-    <main class="locale-panel" id="panel-fa" lang="fa" dir="rtl">
-        <section class="hero">
-            <span class="pill">آینه رسمی دانلود GitHub Pages · CIPHRA SOFTWARE</span>
-            <h1>دانلود مستقیم فیلتر شکن Ciphra VPN برای اندروید و ویندوز</h1>
-            <p class="lead">۷ روز آزمایش رایگان (۳ گیگابایت روی سرورهای رایگان) بدون ایمیل، شماره موبایل یا کارت بانکی. فایل مستقیم و امضاشده APK برای سامسونگ و شیائومی بدون Google Play و نصب‌کننده مستقیم .exe برای ویندوز ۱۰ و ۱۱.</p>
-            <div class="cta-row">
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>دانلود مستقیم APK اندروید</a>
-                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7H3v5.95zm8.25 1.18L21 21v-8.5h-9.75v7.13zm0-15.26V11.6H21V3l-9.75 1.37z"/></svg>دانلود مستقیم ویندوز (.exe)</a>
-                <a class="btn btn-secondary" href="https://www.ciphravpn.com/fa/download">صفحه رسمی دانلود &larr;</a>
-            </div>
-            <p class="note">در صورت محدودیت دامنه اصلی، از لینک کمکی ciphra.uk در پایین استفاده کنید. ویژه ویندوز ۱۰/۱۱ (۶۴ بیت) و اندروید ۸.۰+.</p>
-        </section>
-
-        <h2>لینک‌های مستقیم و کمکی دانلود</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>اندروید (۸.۰+) — فایل مستقیم APK</h3>
-                <p>نصب مستقیم با کروم بدون گوگل‌پلی و بازار، آپدیت خودکار درون‌برنامه‌ای و جداسازی اپ‌های بانکی (Split Tunneling).</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">لینک مستقیم APK</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">لینک کمکی (ciphra.uk)</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
-                </div>
-            </div>
-            <div class="card">
-                <h3>ویندوز ۱۰، ۱۱ و لپ‌تاپ (۶۴ بیت)</h3>
-                <p>نصب‌کننده مستقل .exe بدون نیاز به دسترسی ادمین یا Microsoft Store.</p>
-                <div class="card-links">
-                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">لینک مستقیم .exe</a>
-                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">لینک کمکی (ciphra.uk)</a>
-                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
-                </div>
-            </div>
-            <div class="card">
-                <h3>راهنماها و خرید بدون کارت بین‌المللی</h3>
-                <p>آموزش نصب روی سامسونگ و ویندوز و خرید با تتر (USDT) یا Telegram Stars.</p>
-                <div class="card-links">
-                    <a href="https://www.ciphravpn.com/fa/guides/android-apk-samsung">آموزش APK سامسونگ</a>
-                    <a href="https://www.ciphravpn.com/fa/guides/windows-setup">آموزش ویندوز</a>
-                    <a href="https://www.ciphravpn.com/fa/crypto-vpn">خرید با تتر و تلگرام</a>
-                    <a href="https://www.ciphravpn.com/fa/servers">سرورهای ۸ کشور</a>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <span class="footer-brand"><img src="./assets/footer_icon.png" alt="Ciphra VPN Logo" width="24" height="24" loading="lazy">&copy; 2026 CIPHRA SOFTWARE · Vancouver, Canada · <a href="mailto:support@ciphravpn.com">support@ciphravpn.com</a></span>
-        <span>
-            <a href="https://www.ciphravpn.com/">Website</a> ·
-            <a href="https://www.ciphra.uk/">Mirror (ciphra.uk)</a> ·
-            <a href="https://t.me/ciphravpn_bot">Telegram</a> ·
-            <a href="https://www.youtube.com/@ciphravpn">YouTube</a> ·
-            <a href="http://sevbyj5a5do4rxab6jzm22eqhbsxfhdlzcwefz47kgeh2m6g3lgzevyd.onion">Tor Mirror</a>
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-brand">
+            <img src="./assets/footer_icon.png" alt="Ciphra VPN Logo" width="26" height="26" loading="lazy">
+            <span>&copy; 2026 CIPHRA SOFTWARE · Vancouver, Canada · <a href="mailto:support@ciphravpn.com">support@ciphravpn.com</a></span>
         </span>
-    </footer>
-</div>
+        <nav class="footer-nav" aria-label="Footer">
+            <a href="https://www.ciphravpn.com/">ciphravpn.com</a>
+            <a href="https://github.com/ciphra-software/ciphra-vpn-releases">GitHub Releases</a>
+            <a href="https://t.me/ciphravpn_bot">Telegram</a>
+            <a href="https://www.youtube.com/@ciphravpn">YouTube</a>
+            <a href="http://sevbyj5a5do4rxab6jzm22eqhbsxfhdlzcwefz47kgeh2m6g3lgzevyd.onion">Tor Mirror</a>
+        </nav>
+    </div>
+</footer>
+
 <script>
-    const buttons = document.querySelectorAll('.lang-btn');
-    const panels = document.querySelectorAll('.locale-panel');
-    function setLang(code) {
-        buttons.forEach(b => {
-            const on = b.dataset.lang === code;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
+    const I18N = {
+        en: {
+            dir: 'ltr', lang: 'en', siteHref: 'https://www.ciphravpn.com/', dlHref: 'https://www.ciphravpn.com/download',
+            nav_downloads: 'Downloads', nav_pricing: 'Pricing', nav_servers: '8 Countries', nav_trust: 'Trust',
+            kicker: 'Official GitHub Pages Release Mirror · CIPHRA SOFTWARE',
+            h1: "A VPN that doesn't know who you are.",
+            sub: 'Privacy-first VPN for Windows and Android from Vancouver, Canada. Start a 7-day free trial (3 GB on free servers) with an anonymous token — no email, no phone, no card.',
+            cta_apk: 'Download Android APK', cta_win: 'Download Windows .exe',
+            mirror_link: 'Backup Mirror (ciphra.uk)', site_link: 'ciphravpn.com →',
+            c1_eyebrow: 'No Email Required', c1_title: 'Auto-generated session token', c1_pass: 'Anonymous Session Token', copy: 'Copy',
+            c2_eyebrow: '8 Verified Server Hubs', c2_title: 'North America, Europe & Asia',
+            c3_eyebrow: 'Transparent Pricing', c3_title: 'Pricing & payments',
+            p_trial: '7-Day Free Trial', p_mo: 'Monthly Premium', p_qtr: 'Quarterly (−20%)', p_yr: 'Annual (−33%)', pay_methods: 'Accepted Payments',
+            dl_title: 'Direct & Backup Mirror Downloads', dl_sub: 'Official signed installers with secondary ciphra.uk fallback links if the primary domain is filtered on your network.',
+            dl_all: 'Open Official Download Page →',
+            m_android_h: 'Android 8.0+ (Signed Direct APK)', m_android_p: 'No Google Play required. Supports in-app auto-updates and per-app split tunneling.',
+            m_primary_apk: 'Primary APK', m_backup_apk: 'Mirror (ciphra.uk)',
+            m_win_h: 'Windows 10 & 11 (64-bit)', m_win_p: 'Standalone .exe installs without administrator rights (<50 MB). Domain, IP & Bypass LAN split tunneling.',
+            m_primary_win: 'Primary .exe', m_backup_win: 'Mirror (ciphra.uk)',
+            m_docs_h: 'Guides, Business & Privacy Docs', m_docs_p: 'Explore step-by-step setup guides, full logging disclosures, crypto payments, and dedicated team IPs.',
+            l_trial: 'Free Trial', l_crypto: 'Crypto & Telegram', l_guides: 'Setup Guides', l_biz: 'For Business',
+            facts_title: 'Verified Product & Privacy Facts', facts_sub: 'Clear disclosures with zero inflated claims. Operated directly by CIPHRA SOFTWARE in Vancouver, Canada.',
+            th_spec: 'Specification', th_val: 'Verified Details',
+            r_plat_k: 'Supported Platforms', r_plat_v: 'Windows 10/11 (64-bit) & Android 8.0+ only (no iOS or macOS apps)',
+            r_trial_k: 'Free Trial Terms', r_trial_v: '7-day free trial on free servers with 3 GB of data — no email, phone, or credit card; never auto-charges',
+            r_prem_k: 'Premium Unlimited', r_prem_v: '$4.99/month · $11.99/quarter (save 20%) · $39.99/year (save 33%) — unlimited bandwidth across all 8 countries',
+            r_log_k: 'Logging Policy', r_log_v: 'No browsing history, DNS queries, traffic content, or visited sites. Minimal operational metadata only (server access logs deleted after 30 days)',
+            r_ref_k: 'Refund Policy', r_ref_v: '30-day money-back guarantee on eligible payment methods; cryptocurrency & Telegram Stars (@ciphravpn_bot) are fixed-period and non-refundable',
+        },
+        ru: {
+            dir: 'ltr', lang: 'ru', siteHref: 'https://www.ciphravpn.com/ru/', dlHref: 'https://www.ciphravpn.com/ru/download',
+            nav_downloads: 'Скачать', nav_pricing: 'Цены', nav_servers: '8 стран', nav_trust: 'Доверие',
+            kicker: 'Официальное зеркало GitHub Pages · CIPHRA SOFTWARE',
+            h1: 'VPN, который не знает, кто вы.',
+            sub: 'Приватный VPN для Windows и Android из Ванкувера, Канада. 7-дневный пробный период (3 ГБ на бесплатных серверах) по анонимному токену — без email, телефона и карты.',
+            cta_apk: 'Скачать Android APK', cta_win: 'Скачать Windows .exe',
+            mirror_link: 'Резервное зеркало (ciphra.uk)', site_link: 'ciphravpn.com/ru/ →',
+            c1_eyebrow: 'Без email и телефона', c1_title: 'Автоматический токен сессии', c1_pass: 'Анонимный токен доступа', copy: 'Копия',
+            c2_eyebrow: '8 проверенных стран', c2_title: 'Европа, США и Азия',
+            c3_eyebrow: 'Прозрачные тарифы', c3_title: 'Цены и оплата без карт',
+            p_trial: 'Тест 7 дней', p_mo: 'Месяц Premium', p_qtr: 'Квартал (−20%)', p_yr: 'Год (−33%)', pay_methods: 'Способы оплаты',
+            dl_title: 'Прямые загрузки и резервные зеркала', dl_sub: 'Подписанные официальные установщики + запасные зеркала на ciphra.uk на случай ограничений у провайдера.',
+            dl_all: 'Официальная страница загрузки →',
+            m_android_h: 'Android 8.0+ (прямой APK)', m_android_p: 'Без Google Play. Автообновление внутри приложения и раздельное туннелирование по приложениям.',
+            m_primary_apk: 'Основной APK', m_backup_apk: 'Зеркало (ciphra.uk)',
+            m_win_h: 'Windows 10 и 11 (64-бит)', m_win_p: 'Автономный .exe без прав администратора (<50 МБ). Правила по доменам, IP и обход локальной сети.',
+            m_primary_win: 'Основной .exe', m_backup_win: 'Зеркало (ciphra.uk)',
+            m_docs_h: 'Гайды, оплата и бизнес-VPN', m_docs_p: 'Инструкции по установке, оплата USDT/Telegram Stars, политика логов и выделенные IP для команд.',
+            l_trial: '7 дней бесплатно', l_crypto: 'Крипта и Telegram', l_guides: 'Руководства', l_biz: 'Для бизнеса',
+            facts_title: 'Проверенные факты о сервисе', facts_sub: 'Честные характеристики без накрученных цифр. Управляется напрямую CIPHRA SOFTWARE (Ванкувер, Канада).',
+            th_spec: 'Параметр', th_val: 'Детали',
+            r_plat_k: 'Платформы', r_plat_v: 'Только Windows 10/11 (64-бит) и Android 8.0+ (версий для iOS и macOS сейчас нет)',
+            r_trial_k: 'Пробный период', r_trial_v: '7 дней на бесплатных серверах с лимитом 3 ГБ — без почты, телефона и карты; автосписаний нет',
+            r_prem_k: 'Безлимитный Premium', r_prem_v: '$4.99/мес · $11.99/квартал (−20%) · $39.99/год (−33%) — безлимитный трафик во всех 8 странах',
+            r_log_k: 'Логирование', r_log_v: 'Не записываем историю посещений, DNS-запросы и содержимое трафика. Технические логи доступа удаляются через 30 дней',
+            r_ref_k: 'Возврат средств', r_ref_v: '30 дней гарантии возврата для подходящих оплат; криптовалюта и Telegram Stars (@ciphravpn_bot) — фиксированный срок без возврата',
+        },
+        zh: {
+            dir: 'ltr', lang: 'zh-Hans', siteHref: 'https://www.ciphravpn.com/zh/', dlHref: 'https://www.ciphravpn.com/zh/download',
+            nav_downloads: '下载', nav_pricing: '价格', nav_servers: '8国节点', nav_trust: '信任中心',
+            kicker: '官方 GitHub Pages 发布镜像 · CIPHRA SOFTWARE',
+            h1: '一款不知道你是谁的 VPN。',
+            sub: '由加拿大温哥华 CIPHRA SOFTWARE 运营的 Windows 与 Android 隐私 VPN。打开即生成匿名令牌，享 7 天免费试用（免费服务器 3 GB 流量）——无需邮箱、手机号或银行卡。',
+            cta_apk: '下载安卓直装 APK', cta_win: '下载 Windows .exe',
+            mirror_link: '备用镜像 (ciphra.uk)', site_link: 'ciphravpn.com/zh/ →',
+            c1_eyebrow: '无需邮箱注册', c1_title: '自动生成匿名会话令牌', c1_pass: '匿名令牌凭证', copy: '复制',
+            c2_eyebrow: '8 个真实服务器国家', c2_title: '亚洲、欧洲与北美节点',
+            c3_eyebrow: '价格公开透明', c3_title: '套餐与加密支付',
+            p_trial: '7天免费试用', p_mo: '月度高级版', p_qtr: '季度（省20%）', p_yr: '年度（省33%）', pay_methods: '支持的付款方式',
+            dl_title: '官方直链与备用下载镜像', dl_sub: '官方签名安装包，并附带 ciphra.uk 备用下载线路，确保随时畅通获取。',
+            dl_all: '打开官网下载中心 →',
+            m_android_h: 'Android 8.0+（签名直装 APK）', m_android_p: '无需 Google Play，支持应用内自动更新与按应用分离隧道（国内应用直连）。',
+            m_primary_apk: '主线路 APK', m_backup_apk: '备用线路 (ciphra.uk)',
+            m_win_h: 'Windows 10 / 11（64位）', m_win_p: '独立 .exe 安装包无需管理员权限（<50 MB），支持域名、IP 与局域网直连分流。',
+            m_primary_win: '主线路 .exe', m_backup_win: '备用线路 (ciphra.uk)',
+            m_docs_h: '中文教程、节点与企业方案', m_docs_p: '查看 APK 安装教程、分离隧道配置、加密付款说明及团队专属 IP 托管方案。',
+            l_trial: '7天免费试用', l_crypto: '加密货币支付', l_guides: '中文指南', l_biz: '企业版',
+            facts_title: '可核实的产品与隐私说明', facts_sub: '信息公开透明，不虚标国家数量。由加拿大温哥华 CIPHRA SOFTWARE 直接运营。',
+            th_spec: '项目', th_val: '核实详情',
+            r_plat_k: '支持平台', r_plat_v: '仅支持 Windows 10/11（64位）与 Android 8.0+（暂不支持 iOS/macOS）',
+            r_trial_k: '免费试用规则', r_trial_v: '7天免费试用，免费服务器含 3 GB 流量——无需邮箱与银行卡，到期绝不自动扣费',
+            r_prem_k: '高级版无限流量', r_prem_v: '$4.99/月 · $11.99/季（省20%）· $39.99/年（省33%）——无限流量畅连 8 国节点',
+            r_log_k: '无浏览日志政策', r_log_v: '不记录浏览历史、DNS 查询、流量内容或访问网站；运维访问日志 30 天后清除',
+            r_ref_k: '退款政策', r_ref_v: '符合条件的支付方式享有 30 天退款保证；加密货币与 Telegram Stars（@ciphravpn_bot）为固定周期且不支持退款',
+        },
+        fa: {
+            dir: 'rtl', lang: 'fa', siteHref: 'https://www.ciphravpn.com/fa/', dlHref: 'https://www.ciphravpn.com/fa/download',
+            nav_downloads: 'دانلود', nav_pricing: 'قیمت', nav_servers: '۸ کشور', nav_trust: 'اعتماد',
+            kicker: 'آینه رسمی دانلود GitHub Pages · CIPHRA SOFTWARE',
+            h1: 'فیلتر شکنی که نمی‌داند شما کیستید.',
+            sub: 'فیلتر شکن و VPN خصوصی برای ویندوز و اندروید از ونکوور کانادا. ۷ روز تست رایگان (۳ گیگابایت روی سرورهای رایگان) با توکن ناشناس — بدون ایمیل، شماره تلفن و کارت بانکی.',
+            cta_apk: 'دانلود مستقیم APK اندروید', cta_win: 'دانلود مستقیم ویندوز .exe',
+            mirror_link: 'لینک کمکی (ciphra.uk)', site_link: '← ciphravpn.com/fa/',
+            c1_eyebrow: 'بدون نیاز به ایمیل', c1_title: 'ساخت خودکار توکن ناشناس', c1_pass: 'گذرنامه توکن ناشناس', copy: 'کپی',
+            c2_eyebrow: '۸ کشور سرور تاییدشده', c2_title: 'اروپا، آمریکا و آسیا',
+            c3_eyebrow: 'قیمت‌گذاری شفاف', c3_title: 'تعرفه و پرداخت با کریپتو',
+            p_trial: 'تست رایگان ۷ روزه', p_mo: 'ماهانه Premium', p_qtr: 'سه‌ماهه (۲۰٪ تخفیف)', p_yr: 'سالانه (۳۳٪ تخفیف)', pay_methods: 'روش‌های پرداخت',
+            dl_title: 'لینک‌های مستقیم و کمکی دانلود', dl_sub: 'فایل‌های رسمی و امضاشده همراه با آینه کمکی ciphra.uk در صورت محدودیت دامنه اصلی.',
+            dl_all: '← صفحه رسمی دانلود',
+            m_android_h: 'اندروید ۸.۰+ (فایل مستقیم APK)', m_android_p: 'نصب با کروم بدون نیاز به Google Play و بازار، آپدیت خودکار و تفکیک اپ‌های بانکی.',
+            m_primary_apk: 'لینک مستقیم APK', m_backup_apk: 'آینه کمکی (ciphra.uk)',
+            m_win_h: 'ویندوز ۱۰ و ۱۱ (۶۴ بیت)', m_win_p: 'نصب‌کننده مستقل .exe بدون دسترسی ادمین (<۵۰ مگابایت) و تفکیک ترافیک داخلی.',
+            m_primary_win: 'لینک مستقیم .exe', m_backup_win: 'آینه کمکی (ciphra.uk)',
+            m_docs_h: 'آموزش نصب و خرید با تتر', m_docs_p: 'راهنمای نصب روی سامسونگ و ویندوز، خرید با USDT و Telegram Stars و مرکز اعتماد.',
+            l_trial: 'تست ۷ روزه', l_crypto: 'خرید با تتر و تلگرام', l_guides: 'راهنماها', l_biz: 'نسخه کسب‌وکار',
+            facts_title: 'مشخصات واقعی و سیاست حریم خصوصی', facts_sub: 'اطلاعات شفاف و قابل‌بررسی توسط CIPHRA SOFTWARE (ونکوور، کانادا).',
+            th_spec: 'مشخصه', th_val: 'جزئیات تاییدشده',
+            r_plat_k: 'پلتفرم‌ها', r_plat_v: 'فقط ویندوز ۱۰/۱۱ (۶۴ بیت) و اندروید ۸.۰+ (بدون نسخه iOS یا macOS)',
+            r_trial_k: 'شرایط تست رایگان', r_trial_v: '۷ روز رایگان روی سرورهای رایگان با ۳ گیگابایت حجم — بدون ایمیل و کارت، بدون تمدید خودکار',
+            r_prem_k: 'اشتراک نامحدود Premium', r_prem_v: '۴.۹۹$/ماه · ۱۱.۹۹$/سه‌ماهه · ۳۹.۹۹$/سالانه — پهنای باند نامحدود در هر ۸ کشور',
+            r_log_k: 'سیاست عدم ثبت لاگ', r_log_v: 'هیچ سابقه مرور، DNS یا محتوای ترافیک ذخیره نمی‌شود؛ لاگ‌های فنی دسترسی پس از ۳۰ روز حذف می‌شوند',
+            r_ref_k: 'بازگشت وجه', r_ref_v: 'ضمانت ۳۰ روزه برای روش‌های واجد شرایط؛ پرداخت با ارز دیجیتال و Telegram Stars (@ciphravpn_bot) غیرقابل بازگشت است',
+        }
+    };
+
+    const HUB_NOTES = {
+        DE: 'Germany · Central Europe low-latency routing',
+        NL: 'Netherlands · High-throughput European transit',
+        UK: 'United Kingdom · Western Europe & UK access',
+        FR: 'France · Western Europe resilient route',
+        CZ: 'Czech Republic · Central & Eastern Europe hub',
+        US: 'United States · North America connectivity',
+        SG: 'Singapore · Southeast Asia & APAC hub',
+        HK: 'Hong Kong · East Asia low-latency gateway',
+    };
+
+    function applyLang(code) {
+        const d = I18N[code] || I18N.en;
+        document.documentElement.lang = d.lang;
+        document.documentElement.dir = d.dir;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === code));
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const k = el.dataset.i18n;
+            if (d[k]) el.textContent = d[k];
         });
-        panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + code));
-        document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
-        document.documentElement.dir = code === 'fa' ? 'rtl' : 'ltr';
+        document.getElementById('official-site-link').href = d.siteHref;
+        document.getElementById('dl-official-btn').href = d.dlHref;
     }
-    buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-    const q = new URLSearchParams(location.search).get('lang');
-    if (q && ['en', 'ru', 'zh', 'fa'].includes(q)) setLang(q);
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+    const qLang = new URLSearchParams(location.search).get('lang');
+    if (qLang && I18N[qLang]) applyLang(qLang);
+
+    // Interactive demo token generator
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    function genTok() {
+        let s = '';
+        for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+        return `••••-${s}-••••`;
+    }
+    const tokEl = document.getElementById('demo-token');
+    document.getElementById('regen-token').addEventListener('click', () => {
+        tokEl.textContent = genTok();
+    });
+    document.getElementById('copy-token').addEventListener('click', (e) => {
+        navigator.clipboard?.writeText(tokEl.textContent).catch(() => {});
+        const prev = e.target.textContent;
+        e.target.textContent = '✓';
+        setTimeout(() => { e.target.textContent = prev; }, 1200);
+    });
+    const toggleBtn = document.getElementById('tunnel-toggle');
+    const toggleLbl = document.getElementById('tunnel-label');
+    const tokStatus = document.getElementById('token-status');
+    toggleBtn.addEventListener('click', () => {
+        const on = toggleBtn.getAttribute('aria-pressed') === 'true';
+        toggleBtn.setAttribute('aria-pressed', String(!on));
+        toggleBtn.classList.toggle('off', on);
+        toggleLbl.textContent = on ? 'OFF' : 'ON';
+        tokStatus.textContent = on ? 'STANDBY' : 'ENCRYPTED';
+        tokStatus.style.color = on ? 'var(--ink-subtle)' : 'var(--cobalt)';
+    });
+
+    // Interactive 8-country hub map
+    const caption = document.getElementById('hub-caption');
+    document.querySelectorAll('.hub-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const code = btn.dataset.hub;
+            document.querySelectorAll('.hub-chip').forEach(x => x.classList.toggle('active', x === btn));
+            caption.textContent = HUB_NOTES[code] || '';
+            document.querySelectorAll('#map-pins circle').forEach(c => {
+                const match = c.dataset.code === code;
+                if (c.getAttribute('opacity')) {
+                    c.setAttribute('fill', match ? '#FF4D00' : '#0052FF');
+                    c.setAttribute('r', match ? '7' : '5');
+                }
+            });
+        });
+    });
 </script>
 </body>
 </html>
