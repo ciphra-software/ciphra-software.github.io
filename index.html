@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciphra VPN — Official Download Mirror &amp; Links (Windows &amp; Android)</title>
+    <meta name="description" content="Official GitHub Pages mirror for Ciphra VPN. Download Windows (.exe / Microsoft Store) and Android (signed Direct APK / Google Play). 7-day free trial (3 GB), no email required.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ciphra VPN — Official Download Mirror (Windows &amp; Android)">
+    <meta property="og:description" content="Privacy-focused VPN for Windows and Android operated by CIPHRA SOFTWARE (Vancouver, Canada). 7-day free trial (3 GB on free servers), no email, no browsing logs.">
+    <meta property="og:url" content="https://ciphra-software.github.io/">
+    <meta property="og:image" content="https://www.ciphravpn.com/assets/og-image.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Ciphra VPN",
+      "legalName": "CIPHRA SOFTWARE",
+      "url": "https://www.ciphravpn.com/",
+      "logo": "https://www.ciphravpn.com/assets/logo.png",
+      "email": "support@ciphravpn.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vancouver",
+        "addressCountry": "CA"
+      },
+      "sameAs": [
+        "https://www.ciphravpn.com/",
+        "https://github.com/ciphra-software",
+        "https://github.com/ciphravpn",
+        "https://t.me/ciphravpn_bot",
+        "https://www.youtube.com/@ciphravpn",
+        "https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui",
+        "https://apps.microsoft.com/detail/9N97FBL2DPNN",
+        "https://alternativeto.net/software/ciphra-vpn/about/",
+        "https://www.saashub.com/ciphra-vpn"
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ciphra VPN",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Windows, Android",
+      "url": "https://www.ciphravpn.com/",
+      "downloadUrl": "https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk",
+      "offers": [
+        { "@type": "Offer", "name": "7-Day Free Trial", "price": "0", "priceCurrency": "USD", "description": "7 days on free servers with 3 GB of data — no email or credit card required" },
+        { "@type": "Offer", "name": "Monthly Premium", "price": "4.99", "priceCurrency": "USD", "priceValidUntil": "2027-12-31" },
+        { "@type": "Offer", "name": "Quarterly Premium", "price": "11.99", "priceCurrency": "USD", "priceValidUntil": "2027-12-31" },
+        { "@type": "Offer", "name": "Annual Premium", "price": "39.99", "priceCurrency": "USD", "priceValidUntil": "2027-12-31" }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #0A0A0F;
+            --surface: #12121A;
+            --border: rgba(255, 255, 255, 0.1);
+            --primary: #0066FF;
+            --primary-hover: #257BFF;
+            --text: #F5F5F7;
+            --muted: #A1A1B0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+        a { color: #60A5FA; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+        header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; color: var(--text); }
+        .brand-badge {
+            width: 36px; height: 36px; border-radius: 8px; background: var(--primary);
+            display: grid; place-items: center; font-weight: 800; color: #fff;
+        }
+        .lang-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .lang-btn {
+            background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+            padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+        }
+        .lang-btn.active, .lang-btn:hover { color: #fff; border-color: var(--primary); background: rgba(0, 102, 255, 0.16); }
+        .hero { padding: 40px 0 28px; }
+        .pill {
+            display: inline-block; padding: 4px 12px; border-radius: 999px;
+            background: rgba(0, 102, 255, 0.14); border: 1px solid rgba(0, 102, 255, 0.35);
+            color: #93C5FD; font-size: 0.85rem; margin-bottom: 14px;
+        }
+        h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 14px; }
+        .lead { color: var(--muted); font-size: 1.05rem; max-width: 720px; margin-bottom: 24px; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+            border: 1px solid var(--border); transition: background 0.15s ease;
+        }
+        .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-hover); text-decoration: none; }
+        .btn-secondary { background: var(--surface); color: var(--text); }
+        .btn-secondary:hover { border-color: var(--primary); text-decoration: none; }
+        .note { color: var(--muted); font-size: 0.88rem; }
+        h2 { font-size: 1.35rem; margin: 36px 0 16px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px;
+        }
+        .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+        .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+        .card-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.88rem; }
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+        table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.92rem; }
+        th, td { padding: 12px 16px; text-align: start; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        thead th { background: rgba(0, 102, 255, 0.12); color: var(--text); }
+        tbody td { color: var(--muted); }
+        tbody td:first-child { color: var(--text); font-weight: 600; }
+        tbody tr:last-child td { border-bottom: none; }
+        .locale-panel { display: none; }
+        .locale-panel.active { display: block; }
+        footer {
+            margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+            color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap;
+            justify-content: space-between; gap: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a class="brand" href="https://www.ciphravpn.com/">
+            <span class="brand-badge">C</span>
+            <span>Ciphra VPN — Official Mirror</span>
+        </a>
+        <div class="lang-tabs" role="tablist" aria-label="Language">
+            <button class="lang-btn active" data-lang="en" role="tab" aria-selected="true">English</button>
+            <button class="lang-btn" data-lang="ru" role="tab" aria-selected="false">Русский</button>
+            <button class="lang-btn" data-lang="zh" role="tab" aria-selected="false">中文</button>
+            <button class="lang-btn" data-lang="fa" role="tab" aria-selected="false">فارسی</button>
+        </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <main class="locale-panel active" id="panel-en" lang="en" dir="ltr">
+        <section class="hero">
+            <span class="pill">Official GitHub Pages Download Mirror · CIPHRA SOFTWARE</span>
+            <h1>Ciphra VPN — Fast, Private VPN for Windows &amp; Android</h1>
+            <p class="lead">Privacy-focused VPN operated by CIPHRA SOFTWARE (Vancouver, Canada). Start a 7-day free trial (3 GB on free servers) with no email, phone number, or credit card required. Strong encryption, built-in split tunneling, and no browsing activity logs.</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Download Android APK (Direct)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Download Windows (.exe)</a>
+                <a class="btn btn-secondary" href="https://www.ciphravpn.com/">Visit Official Website &rarr;</a>
+            </div>
+            <p class="note">Backup mirror links available below if ciphravpn.com is restricted on your network. Windows 10/11 (64-bit) &amp; Android 8.0+ only (no iOS/macOS).</p>
+        </section>
+
+        <h2>Direct &amp; Store Downloads</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Android (8.0+) — Signed Direct APK</h3>
+                <p>No Google Play required. Includes automatic in-app updates and per-app split tunneling.</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Primary APK</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Backup Mirror (ciphra.uk)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Windows 10 &amp; 11 (64-bit)</h3>
+                <p>Standalone .exe installs without admin rights (&lt;50 MB). Also available on Microsoft Store.</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Primary .exe</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Backup Mirror (ciphra.uk)</a>
+                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Official Links &amp; Guides</h3>
+                <p>Pricing, server locations, logging policy, business dedicated IPs, and setup guides.</p>
+                <div class="card-links">
+                    <a href="https://www.ciphravpn.com/free-trial-vpn">7-Day Free Trial</a>
+                    <a href="https://www.ciphravpn.com/crypto-vpn">Crypto &amp; Telegram</a>
+                    <a href="https://www.ciphravpn.com/servers">8 Server Countries</a>
+                    <a href="https://www.ciphravpn.com/trust">Trust Center</a>
+                    <a href="https://www.ciphravpn.com/guides/">Setup Guides</a>
+                    <a href="https://www.ciphravpn.com/business">For Business</a>
+                </div>
+            </div>
+        </div>
+
+        <h2>Verified Product Facts</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Item</th><th>Details</th></tr></thead>
+                <tbody>
+                    <tr><td>Operator</td><td>CIPHRA SOFTWARE, Vancouver, Canada (<a href="mailto:support@ciphravpn.com">support@ciphravpn.com</a>)</td></tr>
+                    <tr><td>Free Trial</td><td>7-day free trial on free servers with 3 GB of data — no email, phone, or credit card</td></tr>
+                    <tr><td>Premium Plans</td><td>$4.99/month · $11.99/quarter (save 20%) · $39.99/year (save 33%) — unlimited bandwidth</td></tr>
+                    <tr><td>Payment Methods</td><td>Card (Stripe), Crypto (BTC, ETH, USDT), Telegram Stars (<a href="https://t.me/ciphravpn_bot">@ciphravpn_bot</a>), Google Play</td></tr>
+                    <tr><td>Server Locations (8)</td><td>United States, United Kingdom, Germany, France, Netherlands, Czech Republic, Singapore, Hong Kong</td></tr>
+                    <tr><td>Logging Policy</td><td>No browsing history, DNS query, traffic content, or visited-site logs; minimal operational metadata (server access logs deleted after 30 days)</td></tr>
+                    <tr><td>Refund Policy</td><td>30-day money-back guarantee on eligible methods; crypto &amp; Telegram payments are fixed-period and non-refundable</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- RUSSIAN -->
+    <main class="locale-panel" id="panel-ru" lang="ru" dir="ltr">
+        <section class="hero">
+            <span class="pill">Официальное зеркало GitHub Pages · CIPHRA SOFTWARE</span>
+            <h1>Ciphra VPN — быстрый приватный VPN для Windows и Android</h1>
+            <p class="lead">7-дневный пробный период (3 ГБ на бесплатных серверах) без email, телефона и карты. Прямой подписанный Android APK с автообновлением, Windows .exe без прав администратора, раздельное туннелирование и оплата BTC/ETH/USDT или Telegram Stars.</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Скачать Android APK (прямой)</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Скачать Windows (.exe)</a>
+                <a class="btn btn-secondary" href="https://www.ciphravpn.com/ru/">Официальный сайт &rarr;</a>
+            </div>
+            <p class="note">Резервные зеркала на ciphra.uk ниже. Поддерживаются Windows 10/11 (64-бит) и Android 8.0+ (без iOS/macOS).</p>
+        </section>
+
+        <h2>Прямые ссылки и резервные зеркала</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Android (8.0+) — прямой APK</h3>
+                <p>Не требует Google Play. Автообновление внутри приложения и выбор приложений в раздельном туннелировании.</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Основной APK</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">Зеркало (ciphra.uk)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Windows 10 и 11 (64-бит)</h3>
+                <p>Автономный .exe устанавливается без прав администратора (&lt;50 МБ) или через Microsoft Store.</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Основной .exe</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">Зеркало (ciphra.uk)</a>
+                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Полезные разделы</h3>
+                <p>Пробный период, оплата без зарубежной карты, 8 стран серверов и пошаговые гайды.</p>
+                <div class="card-links">
+                    <a href="https://www.ciphravpn.com/ru/free-trial-vpn">7 дней бесплатно</a>
+                    <a href="https://www.ciphravpn.com/ru/crypto-vpn">Крипта и Telegram Stars</a>
+                    <a href="https://www.ciphravpn.com/ru/servers">8 стран серверов</a>
+                    <a href="https://www.ciphravpn.com/ru/guides/">Руководства</a>
+                    <a href="https://www.ciphravpn.com/ru/business">Для бизнеса</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CHINESE -->
+    <main class="locale-panel" id="panel-zh" lang="zh-Hans" dir="ltr">
+        <section class="hero">
+            <span class="pill">官方 GitHub Pages 备用下载镜像 · CIPHRA SOFTWARE</span>
+            <h1>Ciphra VPN — 安卓 APK 直装与 Windows 隐私 VPN</h1>
+            <p class="lead">由加拿大温哥华 CIPHRA SOFTWARE 运营。7 天免费试用（免费服务器含 3 GB 流量），无需邮箱、手机号或信用卡。内置分离隧道，不记录浏览历史，高级版无限流量（支持 BTC/ETH/USDT、Telegram Stars 和银行卡）。</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">下载安卓 APK（直装）</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">下载 Windows (.exe)</a>
+                <a class="btn btn-secondary" href="https://www.ciphravpn.com/zh/">访问中文官网 &rarr;</a>
+            </div>
+            <p class="note">下方同时提供 ciphra.uk 备用下载线路。仅支持 Windows 10/11（64位）与 Android 8.0+。</p>
+        </section>
+
+        <h2>官方下载与备用线路</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>安卓（Android 8.0+）直装 APK</h3>
+                <p>无需 Google Play，官方签名，支持应用内自动更新与按应用分离隧道（国内应用直连）。</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">主线路 APK</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">备用线路 (ciphra.uk)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Windows 10 / 11（64位）</h3>
+                <p>独立 .exe 安装包无需管理员权限，也提供 Microsoft Store 版本。</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">主线路 .exe</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">备用线路 (ciphra.uk)</a>
+                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>中文指南与专题</h3>
+                <p>7天试用、加密货币付款、8国节点（含香港与新加坡）以及安装分流教程。</p>
+                <div class="card-links">
+                    <a href="https://www.ciphravpn.com/zh/free-trial-vpn">7天免费试用</a>
+                    <a href="https://www.ciphravpn.com/zh/crypto-vpn">加密货币支付</a>
+                    <a href="https://www.ciphravpn.com/zh/servers">8国服务器</a>
+                    <a href="https://www.ciphravpn.com/zh/guides/">中文指南</a>
+                    <a href="https://www.ciphravpn.com/zh/business">企业版</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PERSIAN -->
+    <main class="locale-panel" id="panel-fa" lang="fa" dir="rtl">
+        <section class="hero">
+            <span class="pill">آینه رسمی دانلود GitHub Pages · CIPHRA SOFTWARE</span>
+            <h1>دانلود مستقیم فیلتر شکن Ciphra VPN برای اندروید و ویندوز</h1>
+            <p class="lead">۷ روز آزمایش رایگان (۳ گیگابایت روی سرورهای رایگان) بدون ایمیل، شماره موبایل یا کارت بانکی. فایل مستقیم و امضاشده APK برای سامسونگ و شیائومی بدون Google Play و نصب‌کننده مستقیم .exe برای ویندوز ۱۰ و ۱۱.</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">دانلود مستقیم APK اندروید</a>
+                <a class="btn btn-primary" href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">دانلود مستقیم ویندوز (.exe)</a>
+                <a class="btn btn-secondary" href="https://www.ciphravpn.com/fa/download">صفحه رسمی دانلود &larr;</a>
+            </div>
+            <p class="note">در صورت محدودیت دامنه اصلی، از لینک کمکی ciphra.uk در پایین استفاده کنید. ویژه ویندوز ۱۰/۱۱ (۶۴ بیت) و اندروید ۸.۰+.</p>
+        </section>
+
+        <h2>لینک‌های مستقیم و کمکی دانلود</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>اندروید (۸.۰+) — فایل مستقیم APK</h3>
+                <p>نصب مستقیم با کروم بدون گوگل‌پلی و بازار، آپدیت خودکار درون‌برنامه‌ای و جداسازی اپ‌های بانکی (Split Tunneling).</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">لینک مستقیم APK</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/android/direct/Ciphra.VPN_Direct_latest.apk">لینک کمکی (ciphra.uk)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.ciphrasoftware.ciphra.vpn.maui">Google Play</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>ویندوز ۱۰، ۱۱ و لپ‌تاپ (۶۴ بیت)</h3>
+                <p>نصب‌کننده مستقل .exe بدون نیاز به دسترسی ادمین یا Microsoft Store.</p>
+                <div class="card-links">
+                    <a href="https://standalone-update.ciphravpn.com/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">لینک مستقیم .exe</a>
+                    <a href="https://standalone-update.ciphra.uk/ciphra/win/Ciphra.VPN.Standalone-win-Setup.exe">لینک کمکی (ciphra.uk)</a>
+                    <a href="https://apps.microsoft.com/detail/9N97FBL2DPNN">Microsoft Store</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>راهنماها و خرید بدون کارت بین‌المللی</h3>
+                <p>آموزش نصب روی سامسونگ و ویندوز و خرید با تتر (USDT) یا Telegram Stars.</p>
+                <div class="card-links">
+                    <a href="https://www.ciphravpn.com/fa/guides/android-apk-samsung">آموزش APK سامسونگ</a>
+                    <a href="https://www.ciphravpn.com/fa/guides/windows-setup">آموزش ویندوز</a>
+                    <a href="https://www.ciphravpn.com/fa/crypto-vpn">خرید با تتر و تلگرام</a>
+                    <a href="https://www.ciphravpn.com/fa/servers">سرورهای ۸ کشور</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span>&copy; 2026 CIPHRA SOFTWARE · Vancouver, Canada · <a href="mailto:support@ciphravpn.com">support@ciphravpn.com</a></span>
+        <span>
+            <a href="https://www.ciphravpn.com/">Website</a> ·
+            <a href="https://www.ciphra.uk/">Mirror (ciphra.uk)</a> ·
+            <a href="https://t.me/ciphravpn_bot">Telegram</a> ·
+            <a href="https://www.youtube.com/@ciphravpn">YouTube</a> ·
+            <a href="http://sevbyj5a5do4rxab6jzm22eqhbsxfhdlzcwefz47kgeh2m6g3lgzevyd.onion">Tor Mirror</a>
+        </span>
+    </footer>
+</div>
+<script>
+    const buttons = document.querySelectorAll('.lang-btn');
+    const panels = document.querySelectorAll('.locale-panel');
+    function setLang(code) {
+        buttons.forEach(b => {
+            const on = b.dataset.lang === code;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + code));
+        document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
+        document.documentElement.dir = code === 'fa' ? 'rtl' : 'ltr';
+    }
+    buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q && ['en', 'ru', 'zh', 'fa'].includes(q)) setLang(q);
+</script>
+</body>
+</html>
